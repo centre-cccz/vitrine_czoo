@@ -4,7 +4,7 @@
 <nav class="main-nav" aria-label="Navigation principale">
     <div class="container nav-inner d-flex align-items-center justify-content-between">
         <a href="accueil.html" class="brand-link d-flex align-items-center">
-            <img src="images/logos/CZoo_Profil.svg" alt="Logo Le Zoo" class="logo" loading="lazy">
+            <img src="images/logos/CZoo_Profil.svg" alt="Logo CZoo" class="logo" loading="lazy">
         </a>
         <ul class="nav-list d-flex gap-3" role="menubar">
             <li role="none"><a role="menuitem" href="accueil.html">Accueil</a></li>

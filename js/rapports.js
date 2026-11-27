@@ -109,7 +109,7 @@
         return;
     }
     var name = rep ? rep.title : ev.title;
-    document.title = 'Rapport : ' + name + ' \u2014 Centre culturel Le Zoo';
+    document.title = 'Rapport : ' + name + ' \u2014 Centre culturel CZoo';
     title.textContent = name;
     crumb.textContent = name;
     if (ev && bg) bg.style.setProperty('--hero-image', 'url("' + ev.image + '")');
