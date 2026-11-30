@@ -168,7 +168,13 @@
         box.appendChild(bullets(OUTLINE));
         cm.appendChild(box);
     }
-    var cv = sec(true, 'Votre avis', 'Un retour sur cet \u00e9v\u00e9nement\u00a0?');
+    var album = (window.CZOO_ALBUMS || []).filter(function (a) { return a.report === id; })[0];
+    if (album && window.CZOO_albumCard) {
+        var cph = sec(false, 'Photos', 'En images');
+        var wrap = el('div', 'rp-album');
+        wrap.appendChild(window.CZOO_albumCard(album, {}));
+        cph.appendChild(wrap);
+    }    var cv = sec(true, 'Votre avis', 'Un retour sur cet \u00e9v\u00e9nement\u00a0?');
     cv.appendChild(el('p', '', 'Votre exp\u00e9rience nous aide \u00e0 am\u00e9liorer nos prochaines activit\u00e9s.'));
     var row = el('div', 'hero-cta');
     row.appendChild(button('Donner mon avis', 'contact.html?objet=avis&event=' + encodeURIComponent(id)));

@@ -1,0 +1,10 @@
+/* CCCZ newsletter — extension visuelle cohérente avec le thème institutionnel. */
+.newsletter-signup{padding:clamp(3rem,6vw,5rem) 0}
+.newsletter-signup__panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;padding:clamp(1.5rem,4vw,3rem);border-radius:22px;color:#fff;background:linear-gradient(125deg,#0f6b3a 0%,#174b31 62%,#102c20 100%);box-shadow:0 18px 45px rgba(15,55,33,.14)}
+.newsletter-signup .eyebrow{color:#e6cf8b}.newsletter-signup h2{color:#fff;margin:.4rem 0 .8rem}.newsletter-signup__copy p{color:rgba(255,255,255,.86);max-width:54ch}
+.newsletter-signup__form{display:grid;gap:.8rem}.newsletter-signup__form input[type=text],.newsletter-signup__form input[type=email]{width:100%;min-height:48px;padding:.8rem 1rem;border:1px solid rgba(255,255,255,.28);border-radius:9px;background:#fff;color:#20352a;font:inherit}
+.newsletter-signup__consent{display:flex;gap:.65rem;align-items:flex-start;color:rgba(255,255,255,.9);font-size:.82rem;line-height:1.5}.newsletter-signup__consent input{margin-top:.25rem;accent-color:#d4af37}.newsletter-signup__consent a{color:#f2d98f}
+.newsletter-signup__form .btn{justify-self:start;background:#d4af37;border-color:#d4af37;color:#17291e;font-weight:700}.newsletter-signup__form .btn:hover{background:#e7c95f;border-color:#e7c95f}
+.newsletter-feedback{min-height:1.4em;margin:0;color:#fff;font-size:.9rem}.newsletter-feedback.is-error{color:#ffe0d8}.newsletter-feedback.is-success{color:#e5f6df}
+.newsletter-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:760px){.newsletter-signup__panel{grid-template-columns:1fr}.newsletter-signup__form .btn{width:100%}}
