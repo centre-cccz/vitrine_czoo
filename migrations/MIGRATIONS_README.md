@@ -2,29 +2,38 @@ Migrations — Mode d'emploi (CCCZ)
 
 But: Ce document décrit l'ordre recommandé pour appliquer les migrations et les précautions à prendre avant d'exécuter les scripts fournis dans le dépôt.
 
-Fichiers de migration ajoutés :
-- migrations/0002_content_media_events.sql  — création des tables content/media/events/projects/...
-- migrations/0003_seed_roles_permissions.sql — seed idempotent des rôles et permissions
+Migrations disponibles :
+- `0001_internal_schema.sql` — comptes, directions, rôles, permissions et tables internes de base.
+- `0002_content_media_events.sql` — contenus, médias, événements, projets, activités et finances.
+- `0003_seed_roles_permissions.sql` — rôles et permissions initiaux.
+- `0004_newsletter_subscribers.sql` — table des abonnés à la newsletter.
+- `0005_internal_portal_baseline.sql` — demandes de contact, directions de référence et permissions de création.
 
 Pré-requis
-1. Faire une sauvegarde complète de la base de données existante (dump SQL) avant toute modification.
-2. Exécuter les migrations sur un environnement de staging ou local identique à la production (mêmes versions MySQL/MariaDB, mêmes paramètres de charset/collation).
-3. Vérifier la version de MySQL/MariaDB : DATETIME(6) et JSON sont utilisés ; MySQL >= 5.7 / MariaDB >= 10.2 recommandés.
-4. Vérifier que les tables existantes (users, roles, permissions, role_permissions, user_roles, internal_documents, directions, audit_logs, contact_requests) existent et que leurs colonnes sont compatibles (INT UNSIGNED pour PK/FK).
+1. Sauvegarder la base existante et vérifier qu'une restauration est possible avant toute modification.
+2. Tester les migrations sur une base Docker vide ou une préproduction isolée, avec une version de MySQL/MariaDB proche de la cible.
+3. Vérifier le moteur et la version : `JSON` requiert MySQL 5.7.8+ ou MariaDB 10.2.7+ ; demander la version exacte à l'hébergeur.
+4. Pour une base déjà utilisée, comparer les colonnes, index et clés étrangères avant application. `CREATE TABLE IF NOT EXISTS` ne corrige jamais une table incompatible.
+
+Les scripts de contenu utilisent `DATETIME(6)` avec des valeurs par défaut `CURRENT_TIMESTAMP(6)` et définissent `SET NAMES utf8mb4` pour préserver les libellés accentués. La compatibilité de ces détails est vérifiée dans l'environnement local MySQL 8.4 ; la version de production doit toujours être confirmée.
 
 Ordre recommandé d'exécution
-1. Vérifier l'état de la base (scripts/check_seeds.php) — confirme la présence des rôles/permissions (optionnel mais recommandé).
-2. Appliquer migrations/0002_content_media_events.sql (CREATE TABLE IF NOT EXISTS ... ; crée les nouvelles tables et références). Ne pas exécuter sur production sans test.
-3. Appliquer migrations/0003_seed_roles_permissions.sql (INSERT IGNORE pour rôles/permissions et liaisons). Ce script suppose que roles et permissions existent (ou les insère si elles n'existent pas).
+1. `0001_internal_schema.sql` sur une base vide seulement ; il ne peut pas être rejoué tel quel.
+2. `0002_content_media_events.sql`.
+3. `0003_seed_roles_permissions.sql`.
+4. `0004_newsletter_subscribers.sql` si la newsletter est déployée.
+5. `0005_internal_portal_baseline.sql`.
+6. Exécuter `scripts/check_seeds.php` et vérifier la présence des tables requises.
 
 Procédure simple (exemple)
 1. Faire un export SQL de sauvegarde de la base cible avant toute modification. Pour la production cPanel, la base déclarée est `ccclezoo_CZoo` ; utiliser phpMyAdmin ou un accès MySQL autorisé par l'hébergeur.
-2. Sur staging uniquement, après configuration des identifiants adaptés : `mysql -u <DB_USER> -p ccclezoo_CZoo < migrations/0002_content_media_events.sql`
-3. Vérifier erreurs SQL et structure (SHOW TABLES; DESCRIBE ...)
-4. Sur staging : `mysql -u <DB_USER> -p ccclezoo_CZoo < migrations/0003_seed_roles_permissions.sql`
-5. Lancer scripts/check_seeds.php pour confirmer les seeds (ou exécuter manuellement les requêtes SELECT décrites ci‑dessous)
+2. Sur une base de test vide uniquement, appliquer les migrations dans l'ordre ci-dessus, sans inclure de mot de passe dans la ligne de commande.
+3. Vérifier les tables, les index et les clés étrangères (`SHOW TABLES`, `SHOW CREATE TABLE`, `information_schema`).
+4. Lancer `scripts/check_seeds.php` pour confirmer les rôles et permissions.
 
-Les commandes ci-dessus sont des exemples et supposent que l'hôte et l'utilisateur MySQL sont configurés pour cet accès. Le nom de la base ne suffit pas à déterminer ces paramètres. Ne pas importer de migration sur la base de production avant d'avoir vérifié son schéma et validé une sauvegarde restaurable.
+Le dépôt fournit `compose.gestion-test.yaml` pour créer un environnement Docker distinct sur le port 8081, avec un volume neuf initialisé par les migrations. Il ne faut pas réutiliser ce montage d'initialisation sur un volume déjà créé : les scripts `/docker-entrypoint-initdb.d` ne s'exécutent qu'à la première initialisation.
+
+Ne pas importer ces migrations sur cPanel avant d'avoir vérifié le schéma distant, testé une restauration de sauvegarde et approuvé le changement. Le nom de base ne suffit pas à déterminer l'hôte ou les droits MySQL.
 
 Vérifications post-migration (non exhaustif)
 - Vérifier la présence et les colonnes des tables nouvelles : media, contents, events, projects, activities, finance_entries

@@ -11,6 +11,7 @@ Le projet observé est avant tout un site public statique en HTML/CSS/JavaScript
 - Site public / contenu institutionnel : fichiers racine, pages HTML, CSS, JS, includes, images
 - Base de données : `db.php`
 - Formulaire de contact : `contact-submit.php`
+- Newsletter et messagerie : `newsletter/`, `css/newsletter.css`, `js/newsletter.js`, `docs/operations/newsletter.md`
 - Documentation institutionnelle : `docs/*.md` et documents officiels du Centre
 - Gestion interne : `Gestion_Interne-CZoo/` (première version PHP protégée)
 - Provisionnement d’un directeur : `scripts/create-director.php` (CLI uniquement, mot de passe fourni hors dépôt)
@@ -23,7 +24,7 @@ Le projet observé est avant tout un site public statique en HTML/CSS/JavaScript
 - Base de données : MySQL via PDO. La base locale de développement s'appelle `ccczoo` par défaut ; la base de production déclarée sur cPanel/phpMyAdmin est `ccclezoo_CZoo`.
 - Authentification : non présent sur le site public ; aucune auth réelle documentée
 - Sécurité : basique, sans gestion de secrets, sans environnement de configuration séparé
-- Déploiement : hébergement cPanel confirmé ; le schéma effectivement présent dans `ccclezoo_CZoo` reste à vérifier
+- Déploiement : production sur cPanel ; une préproduction Docker/Compose isolée est fournie pour le réseau local, sans lien avec `ccclezoo_CZoo`
 - Gestion interne : prévue comme architecture distincte, mais non implémentée
 
 ## Architecture du projet
@@ -39,6 +40,7 @@ Le projet observé est avant tout un site public statique en HTML/CSS/JavaScript
 | --- | --- | --- |
 | Vision | `docs/vision/` | Mission, périmètre, objectifs |
 | Architecture | `docs/architecture/` | Vue d’ensemble du système |
+| Stratégie des sous-domaines | `docs/architecture/strategie-sous-domaines.md` | Priorités, règles d’exploitation et décisions à confirmer |
 | ADR | `docs/adr/` | Décisions importantes |
 | API | `docs/api/` | Contrats et conventions |
 | Base de données | `docs/database/` | Schéma, entités et dictionnaire |
