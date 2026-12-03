@@ -7,7 +7,7 @@ window.CZOO_REPORTS = {
         status: 'Publié',
         summary: 'Retour sur une semaine de rencontres culturelles, de projections cinématographiques et d’échanges interculturels au Centre culturel congolais « Le Zoo ».',
         figures: [['315', 'Participants'], ['7', 'Œuvres diffusées'], ['5', 'Jours d’activités'], ['113', 'Participants à la clôture']],
-        objectives: ['Promouvoir la diversité culturelle', 'Favoriser les échanges interculturels', 'Renforcer l’accès aux œuvres cinématographiques', 'Positionner le CZOO comme référence culturelle', 'Contribuer à l’animation culturelle de Kinshasa', 'Valoriser la coopération culturelle internationale'],
+        objectives: ['Promouvoir la diversité culturelle', 'Favoriser les échanges interculturels', 'Renforcer l’accès aux œuvres cinématographiques', 'Positionner le CZoo comme référence culturelle', 'Contribuer à l’animation culturelle de Kinshasa', 'Valoriser la coopération culturelle internationale'],
         program: [['25 mai 2026', 'ICI OU LÀ-BAS &amp; UN OURS DANS LE JURA'], ['27 mai 2026', 'KIN MA BELLE &amp; LA CASA'], ['28 mai 2026', 'DES MONDES LOINTAINS &amp; ROSALIE'], ['29 mai 2026', 'L’ODYSSÉE DES CULTURES TRANSFRONTALIÈRES + concert de clôture']],
         highlights: ['Excellente collaboration avec les partenaires internationaux', 'Respect du calendrier de diffusion', 'Climat calme et sécurisé', 'Qualité de la programmation', 'Participation institutionnelle remarquable', 'Mobilisation importante du public'],
         difficulties: [],
@@ -25,8 +25,8 @@ window.CZOO_REPORTS = {
         program: [['28 avril 2026', 'Atelier de danse contemporaine et traditionnelle'], ['29 avril 2026', 'Restitution publique de 7 spectacles de danse'], ['30 avril 2026', 'Masterclass jazz avec Joé Phrasé Kabongo'], ['30 avril 2026', 'Concert jazz et jam session']],
         highlights: ['Forte mobilisation des jeunes artistes', 'Participation importante du public', 'Renforcement des compétences artistiques', 'Dynamisation de la scène culturelle kinoise'],
         difficulties: [],
-        perspectives: 'Développer les formations artistiques, renforcer les partenariats culturels, structurer un réseau d’artistes accompagnés et poursuivre la relance des activités culturelles du CZOO.',
-        media: [['Vidéo : Échos du corps et de l’âme', 'https://youtu.be/4pTcusPnLXc'], ['Vidéo : un moment au Zoo', 'https://youtu.be/lqdS9qP8ZJE']],
+        perspectives: 'Développer les formations artistiques, renforcer les partenariats culturels, structurer un réseau d’artistes accompagnés et poursuivre la relance des activités culturelles du CZoo.',
+        media: [['Vidéo : Échos du corps et de l’âme', 'https://youtu.be/4pTcusPnLXc'], ['Vidéo : un moment au CZoo', 'https://youtu.be/lqdS9qP8ZJE']],
         pdf: ''
     }
 };

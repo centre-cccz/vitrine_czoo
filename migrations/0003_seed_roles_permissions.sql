@@ -3,6 +3,7 @@
 -- Idempotent: utilise INSERT IGNORE pour ne pas dupliquer les enregistrements
 -- Ne pas exécuter avant revue et sauvegarde
 
+SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS=0;
 
 -- 1) Roles de base

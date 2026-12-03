@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
     Visitor[Visiteur]
-    Public[Site public du Centre Le Zoo]
+    Public[Site public du CZoo]
     Internal[Gestion interne future]
     DB[(Base de données)]
     Mail[Email / service de communication]

@@ -1,12 +1,14 @@
 .env
 .env.*
 !.env.example
+!.env.docker.example
 contact_requests.log
 *.log
 
 .env
 /.env*
 !/.env.example
+!/.env.docker.example
 *.log
 contact_requests.log
 *.dump
@@ -23,3 +25,18 @@ node_modules/
 vendor/
 .DS_Store
 Thumbs.db
+
+# Local automation credentials / probes
+.n8nac
+n8nac-config.json
+_probe*.html
+_probe*.txt
+_cdp*.js
+_cdp*.txt
+_out*.html
+.edge_p*
+SyncSafetyBackups/
+docs/backups/*.zip
+docs/backups/*.dump
+docs/backups/*.sql
+/public/
