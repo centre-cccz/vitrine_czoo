@@ -39,3 +39,4 @@ SyncSafetyBackups/
 docs/backups/*.zip
 docs/backups/*.dump
 docs/backups/*.sql
+/public/

@@ -4,11 +4,13 @@
 
 Le site est hébergé sur cPanel et la base de production déclarée est `ccclezoo_CZoo`. `db.php` lit les variables d'environnement et, si elles ne sont pas déjà définies par le serveur, charge le fichier `.env` situé un niveau au-dessus de `DOCUMENT_ROOT`. Sur un hébergement cPanel classique dont la racine publique est `public_html`, placer le fichier dans le dossier parent de `public_html`.
 
+Les deux projets Netlify liés au dépôt servent des aperçus statiques de PR via `netlify.toml`. Le build génère `public/` avec une liste explicite de pages et de ressources publiques ; les scripts PHP, les migrations et la Gestion interne en sont exclus. cPanel reste l'hébergement de production et le seul environnement d'exécution des traitements PHP.
+
 ## Points à confirmer
 
 - nom d'hôte MySQL indiqué dans cPanel,
 - accès FTP/SSH ou gestionnaire d'hébergement,
-- pipeline CI/CD,
+- pipeline de publication de production,
 - stratégie de backup,
 - environnement de staging.
 
