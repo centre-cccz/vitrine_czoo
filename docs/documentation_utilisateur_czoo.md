@@ -1,7 +1,7 @@
 # Documentation utilisateur — Centre culturel congolais Le Zoo
 
 ## 1. Objectif du site
-Le site du CZOO a pour mission de :
+Le site du CZoo a pour mission de :
 - présenter l’institution et son identité culturelle,
 - informer les visiteurs sur les événements à venir,
 - attirer des partenaires et des institutions,

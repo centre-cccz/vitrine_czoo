@@ -52,7 +52,7 @@ Conserver des identifiants en dur dans le code est un risque de sécurité et re
 2026-08-19
 
 ## Auteur
-Architecture technique — CCC Le Zoo
+Architecture technique — CZoo
 
 ## Review notes (commentaires de relecture)
 

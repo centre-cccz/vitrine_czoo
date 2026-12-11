@@ -10,16 +10,25 @@ class Database
         self::loadEnvironment();
 
         // DB credentials are read from environment variables per ADR-0002.
-        // Fallback values are provided to ease local development but should NOT be used in production.
+        // Development fallbacks are limited to local use; production has no defaults.
         $environment = getenv('APP_ENV') ?: 'development';
-        $host = getenv('DB_HOST') ?: '127.0.0.1';
-        $db   = getenv('DB_NAME') ?: 'ccczoo';
-        $user = getenv('DB_USER') ?: 'root';
-        $pass = getenv('DB_PASS') ?: '';
+        $host = $environment === 'production' ? getenv('DB_HOST') : (getenv('DB_HOST') ?: '127.0.0.1');
+        $db   = $environment === 'production' ? getenv('DB_NAME') : (getenv('DB_NAME') ?: 'ccczoo');
+        $user = $environment === 'production' ? getenv('DB_USER') : (getenv('DB_USER') ?: 'root');
+        $pass = $environment === 'production' ? getenv('DB_PASS') : (getenv('DB_PASS') ?: '');
         $charset = getenv('DB_CHARSET') ?: 'utf8mb4';
 
-        if ($environment === 'production' && ($host === '127.0.0.1' || $user === 'root' || $pass === '')) {
-            throw new RuntimeException('Production database configuration is incomplete.');
+        if ($environment === 'production') {
+            $missing = [];
+            foreach (['DB_HOST' => $host, 'DB_NAME' => $db, 'DB_USER' => $user, 'DB_PASS' => $pass] as $name => $value) {
+                if (!is_string($value) || trim($value) === '') $missing[] = $name;
+            }
+            if ($db !== 'ccclezoo_CZoo' || $user !== 'ccclezoo_UserCZoo') {
+                throw new RuntimeException('Production database identifiers do not match the configured CCCZ target.');
+            }
+            if ($missing !== []) {
+                throw new RuntimeException('Production database configuration is incomplete.');
+            }
         }
 
         $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
@@ -31,7 +40,6 @@ class Database
         ];
 
         $this->pdo = new PDO($dsn, $user, $pass, $options);
-        $this->initSchema();
     }
 
     private static function loadEnvironment(): void

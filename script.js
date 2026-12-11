@@ -13,7 +13,7 @@ const CONFIG = {
       image: 'images/evenements/A%20venir/Koskin/Koskin.png',
       eyebrow: 'Festival vivant',
       title: 'KOSKIN 2026',
-      subtitle: 'Un voyage de théâtre, d’humour et de créativité au cœur du Centre culturel Le Zoo.',
+      subtitle: 'Un voyage de théâtre, d’humour et de créativité au cœur du Centre culturel CZoo.',
       cta: 'Explorer le programme',
       href: 'programmes.html'
     },
@@ -43,7 +43,7 @@ const CONFIG = {
     },
     {
       image: 'images/portail/salongo_enfants.jpg',
-      eyebrow: 'Portail du Zoo',
+      eyebrow: 'Portail du CZoo',
       title: 'Culture, jeunesse & héritage',
       subtitle: 'Le CZOO ouvre ses espaces à la mémoire, à la transmission et à la création.',
       cta: 'Entrer dans le portail',

@@ -1,0 +1,15 @@
+.git
+.vscode
+.env
+.env.*
+compose.yaml
+docs
+migrations
+images
+logos
+*.md
+vendor
+node_modules
+*.log
+*.dump
+*.bak
